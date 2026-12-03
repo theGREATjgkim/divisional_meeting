@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>생활상담부 부별협의회</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <style>
+    :root {
+      --bg-grad-start: #fff9f2;
+      --bg-grad-mid: #fff2e5;
+      --bg-grad-end: #ffead6;
+      --surface: rgba(255, 253, 250, 0.96);
+      --surface-soft: #fff6ed;
+      --text-main: #33261d;
+      --text-sub: #6e5543;
+      --text-muted: #9e826d;
+      --border: #f3d7be;
+      --border-focus: #ea7c3c;
+
+      --accent-director: #e87a3e;
+      --accent-director-bg: #fff2e8;
+      --accent-planning: #d96b43;
+      --accent-planning-bg: #ffefe8;
+      --accent-counseling: #c98a2e;
+      --accent-counseling-bg: #fff6e3;
+      --accent-health: #df6555;
+      --accent-health-bg: #ffedea;
+      --accent-guard: #b86f38;
+      --accent-guard-bg: #fcf1e6;
+
+      --btn-grad: linear-gradient(135deg, #f07d3b 0%, #e05c38 100%);
+      --btn-shadow: 0 8px 18px -6px rgba(224, 108, 52, 0.36);
+      --err-bg: #fff1f0;
+      --err-border: #ffc7c2;
+      --err-text: #b42318;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Pretendard', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, var(--bg-grad-start) 0%, var(--bg-grad-mid) 52%, var(--bg-grad-end) 100%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      font-size: 19px;
+      line-height: 1.5;
+      letter-spacing: -0.015em;
+      padding: 20px 18px 40px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid #f7dfc8;
+      border-radius: 20px;
+      box-shadow: 0 16px 36px -14px rgba(186, 107, 48, 0.15);
+      padding: 24px 32px;
+    }
+
+    header {
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .title-group .badge {
+      display: inline-block;
+      font-size: 15px;
+      font-weight: 700;
+      color: #c85a20;
+      background: #ffe8d4;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    header h1 {
+      font-size: 33px;
+      font-weight: 700;
+      color: #2b1d14;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+
+    .ref-link {
+      font-size: 16.5px;
+      color: #b84e18;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 8px 16px;
+      background: #ffe9d6;
+      border: 1.5px solid #f5caa4;
+      border-radius: 12px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .ref-link:hover {
+      background: #ffd9b8;
+    }
+
+    .alert-banner {
+      display: none;
+      background: var(--err-bg);
+      color: var(--err-text);
+      border: 1.5px solid var(--err-border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 16.5px;
+      font-weight: 600;
+    }
+
+    .author-box {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      padding: 11px 16px;
+      border-radius: 13px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .author-box label {
+      font-weight: 700;
+      font-size: 18.5px;
+      color: #3d2c20;
+    }
+
+    .author-box input {
+      width: 280px;
+      max-width: 100%;
+      padding: 8px 14px;
+      font-size: 18.5px;
+      font-family: inherit;
+      color: var(--text-main);
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      background: #ffffff;
+    }
+
+    .section-header {
+      margin-bottom: 12px;
+    }
+
+    .section-header h2 {
+      font-size: 24px;
+      font-weight: 700;
+      color: #2e2017;
+      margin-bottom: 2px;
+      letter-spacing: -0.02em;
+    }
+
+    .section-header p {
+      font-size: 16.5px;
+      color: var(--text-sub);
+    }
+
+    .topic-card {
+      --accent: var(--accent-director);
+      --accent-bg: var(--accent-director-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 15px;
+      padding: 14px 18px;
+      margin-bottom: 12px;
+      background: #ffffff;
+      box-shadow: 0 4px 12px -6px rgba(176, 102, 46, 0.07);
+    }
+
+    .topic-card.theme-director { --accent: var(--accent-director); --accent-bg: var(--accent-director-bg); }
+    .topic-card.theme-planning { --accent: var(--accent-planning); --accent-bg: var(--accent-planning-bg); }
+    .topic-card.theme-counseling { --accent: var(--accent-counseling); --accent-bg: var(--accent-counseling-bg); }
+    .topic-card.theme-health { --accent: var(--accent-health); --accent-bg: var(--accent-health-bg); }
+    .topic-card.theme-guard { --accent: var(--accent-guard); --accent-bg: var(--accent-guard-bg); }
+
+    .topic-title {
+      font-size: 21px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #2a1c13;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .topic-title::before {
+      content: '';
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-bg);
+    }
+
+    /* B열 업무 내용 박스 */
+    .duty-box {
+      background: #fffaf3;
+      border: 1px solid #f2dec8;
+      border-left: 4px solid #b58456;
+      padding: 8px 13px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      font-size: 16.5px;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      color: #4f3a29;
+    }
+
+    /* C열 제안 의견 & D열 기입력 의견 가로 2열 나란히 배치 */
+    .info-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 9px;
+      align-items: stretch;
+    }
+
+    .ref-box {
+      background: var(--accent-bg);
+      border-left: 4px solid var(--accent);
+      padding: 9px 13px;
+      border-radius: 10px;
+      font-size: 17.5px;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      color: #3a2b20;
+    }
+
+    .existing-box {
+      background: #fff9ef;
+      border: 1px dashed #f0c596;
+      border-left: 4px solid #d97724;
+      padding: 9px 13px;
+      border-radius: 10px;
+      font-size: 17.5px;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      color: #463120;
+    }
+
+    .ref-label {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-bottom: 3px;
+    }
+
+    .empty-text {
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    textarea.opinion-input {
+      width: 100%;
+      min-height: 50px;
+      height: 50px;
+      max-height: 260px;
+      padding: 9px 13px;
+      font-size: 18.5px;
+      font-family: inherit;
+      color: var(--text-main);
+      line-height: 1.45;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: #fffcf8;
+      resize: none;
+      overflow-y: hidden;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    textarea.opinion-input::placeholder, input::placeholder {
+      color: var(--text-muted);
+      font-size: 17.5px;
+    }
+
+    textarea.opinion-input:focus, input:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(240, 125, 59, 0.16);
+    }
+
+    .submit-area {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    button.btn-submit {
+      background: var(--btn-grad);
+      color: #ffffff;
+      font-size: 18.5px;
+      font-weight: 700;
+      font-family: inherit;
+      padding: 11px 28px;
+      border: none;
+      border-radius: 13px;
+      cursor: pointer;
+      box-shadow: var(--btn-shadow);
+      transition: all 0.2s ease;
+    }
+
+    button.btn-submit:hover {
+      filter: brightness(1.03);
+    }
+
+    button.btn-submit:disabled {
+      background: #decbb9;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .status-msg {
+      margin-top: 8px;
+      font-size: 16.5px;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    /* 누적 회의록 섹션 스타일 */
+    .minutes-section {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1.5px solid var(--border);
+    }
+
+    .minutes-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .minutes-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-secondary {
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 8px 15px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: #ffe9d4;
+      border-color: #eab98d;
+      color: #9e4212;
+    }
+
+    .btn-sync-ref {
+      background: #ffedd8;
+      border-color: #f0be86;
+      color: #8f3e12;
+    }
+
+    .btn-sync-ref:hover {
+      background: #ffe0bd;
+    }
+
+    .btn-copy-all {
+      background: #fff0dc;
+      border-color: #f0be86;
+      color: #9c4a12;
+    }
+
+    .btn-copy-all:hover {
+      background: #ffe2bd;
+    }
+
+    .copy-feedback {
+      font-size: 16px;
+      font-weight: 700;
+      color: #b45309;
+      min-height: 20px;
+      margin-bottom: 6px;
+    }
+
+    .minutes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .log-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 16px;
+    }
+
+    .log-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 7px;
+      padding-bottom: 7px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .log-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .log-author {
+      font-size: 17px;
+      font-weight: 700;
+      color: #8f3e12;
+      background: #ffe8d2;
+      padding: 3px 12px;
+      border-radius: 999px;
+    }
+
+    .log-time {
+      font-size: 15.5px;
+      color: var(--text-sub);
+    }
+
+    .btn-copy-item {
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #fff8f0;
+      color: #5c3c24;
+      cursor: pointer;
+    }
+
+    .btn-copy-item:hover {
+      background: #ffe5c7;
+      color: #8f3e12;
+    }
+
+    .log-body {
+      white-space: pre-wrap;
+      font-size: 17.5px;
+      color: #36261b;
+      line-height: 1.5;
+      background: #fffaf4;
+      padding: 9px 13px;
+      border-radius: 10px;
+    }
+
+    .empty-logs {
+      text-align: center;
+      padding: 18px 16px;
+      background: var(--surface-soft);
+      border: 1.5px dashed var(--border);
+      border-radius: 13px;
+      color: var(--text-muted);
+      font-size: 17px;
+    }
+
+    @media (max-width: 768px) {
+      .info-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 700px) {
+      body {
+        font-size: 17.5px;
+        padding: 14px 12px 28px;
+      }
+
+      .container {
+        padding: 18px 15px;
+        border-radius: 16px;
+      }
+
+      header h1 {
+        font-size: 27px;
+      }
+
+      .author-box input {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="title-group">
+        <h1>생활상담부 부별협의회</h1>
+        <span class="badge">부별협의회 의견 수렴</span>
+      </div>
+      <a class="ref-link" href="https://docs.google.com/spreadsheets/d/1ivqD2Vw-Abyq0wcLvjlYWTldx5V7SdHRb26edUNQ6ck/edit?gid=117045159#gid=117045159" target="_blank" rel="noopener">
+        참고 시트 바로가기 ↗
+      </a>
+    </header>
+
+    <div id="alertBanner" class="alert-banner"></div>
+
+    <form id="meetingForm">
+      <div class="author-box">
+        <label for="author">작성자명</label>
+        <input type="text" id="author" name="author" placeholder="성명을 입력하세요" required />
+      </div>
+
+      <div class="section-header">
+        <h2>분야별 의견 작성</h2>
+        <p>각 분야의 업무 내용과 참고 시트 의견을 확인한 뒤 협의 의견을 작성하세요. 제출 시 기입력 내용과 함께 개조식(~함)으로 자동 기록됩니다.</p>
+      </div>
+
+      <div class="topic-card theme-director">
+        <div class="topic-title">부장 업무 관련 의견 입력</div>
+        <div class="duty-box">
+          <span class="ref-label">[업무 내용]</span>
+          <span id="duty-부장">불러오는 중...</span>
+        </div>
+        <div class="info-row">
+          <div class="ref-box">
+            <span class="ref-label">[참고 시트 제안 내용]</span>
+            <span id="ref-부장">불러오는 중...</span>
+          </div>
+          <div class="existing-box">
+            <span class="ref-label">[기입력 의견]</span>
+            <span id="ex-부장">불러오는 중...</span>
+          </div>
+        </div>
+        <textarea id="director" class="opinion-input" placeholder="부장 업무 관련 협의 의견을 입력하세요 (미입력 시 기입력 의견만 자동 기록)"></textarea>
+      </div>
+
+      <div class="topic-card theme-planning">
+        <div class="topic-title">기획 업무 관련 의견 입력</div>
+        <div class="duty-box">
+          <span class="ref-label">[업무 내용]</span>
+          <span id="duty-기획">불러오는 중...</span>
+        </div>
+        <div class="info-row">
+          <div class="ref-box">
+            <span class="ref-label">[참고 시트 제안 내용]</span>
+            <span id="ref-기획">불러오는 중...</span>
+          </div>
+          <div class="existing-box">
+            <span class="ref-label">[기입력 의견]</span>
+            <span id="ex-기획">불러오는 중...</span>
+          </div>
+        </div>
+        <textarea id="planning" class="opinion-input" placeholder="기획 업무 관련 협의 의견을 입력하세요 (미입력 시 기입력 의견만 자동 기록)"></textarea>
+      </div>
+
+      <div class="topic-card theme-counseling">
+        <div class="topic-title">상담 업무 관련</div>
+        <div class="duty-box">
+          <span class="ref-label">[업무 내용]</span>
+          <span id="duty-상담">불러오는 중...</span>
+        </div>
+        <div class="info-row">
+          <div class="ref-box">
+            <span class="ref-label">[참고 시트 제안 내용]</span>
+            <span id="ref-상담">불러오는 중...</span>
+          </div>
+          <div class="existing-box">
+            <span class="ref-label">[기입력 의견]</span>
+            <span id="ex-상담">불러오는 중...</span>
+          </div>
+        </div>
+        <textarea id="counseling" class="opinion-input" placeholder="상담 업무 관련 협의 의견을 입력하세요 (미입력 시 기입력 의견만 자동 기록)"></textarea>
+      </div>
+
+      <div class="topic-card theme-health">
+        <div class="topic-title">보건 업무 관련</div>
+        <div class="duty-box">
+          <span class="ref-label">[업무 내용]</span>
+          <span id="duty-보건">불러오는 중...</span>
+        </div>
+        <div class="info-row">
+          <div class="ref-box">
+            <span class="ref-label">[참고 시트 제안 내용]</span>
+            <span id="ref-보건">불러오는 중...</span>
+          </div>
+          <div class="existing-box">
+            <span class="ref-label">[기입력 의견]</span>
+            <span id="ex-보건">불러오는 중...</span>
+          </div>
+        </div>
+        <textarea id="health" class="opinion-input" placeholder="보건 업무 관련 협의 의견을 입력하세요 (미입력 시 기입력 의견만 자동 기록)"></textarea>
+      </div>
+
+      <div class="topic-card theme-guard">
+        <div class="topic-title">지킴이 업무 관련</div>
+        <div class="duty-box">
+          <span class="ref-label">[업무 내용]</span>
+          <span id="duty-지킴이">불러오는 중...</span>
+        </div>
+        <div class="info-row">
+          <div class="ref-box">
+            <span class="ref-label">[참고 시트 제안 내용]</span>
+            <span id="ref-지킴이">불러오는 중...</span>
+          </div>
+          <div class="existing-box">
+            <span class="ref-label">[기입력 의견]</span>
+            <span id="ex-지킴이">불러오는 중...</span>
+          </div>
+        </div>
+        <textarea id="guard" class="opinion-input" placeholder="지킴이 업무 관련 협의 의견을 입력하세요 (미입력 시 기입력 의견만 자동 기록)"></textarea>
+      </div>
+
+      <div class="submit-area">
+        <button type="submit" class="btn-submit" id="submitBtn">회의록 제출 및 자동 기록</button>
+        <div id="statusMsg" class="status-msg"></div>
+      </div>
+    </form>
+
+    <section class="minutes-section" id="minutesSection">
+      <div class="minutes-toolbar">
+        <div class="section-header" style="margin-bottom: 0;">
+          <h2>누적 회의록 확인 및 복사</h2>
+          <p>구글 시트에 기록된 개조식 회의록을 확인하고 전체 또는 항목별로 복사할 수 있습니다.</p>
+        </div>
+        <div class="minutes-actions">
+          <button type="button" class="btn-secondary btn-sync-ref" id="syncRefBtn">+ 기입력 내용 자동 추가</button>
+          <button type="button" class="btn-secondary" id="refreshLogsBtn">↻ 목록 새로고침</button>
+          <button type="button" class="btn-secondary btn-copy-all" id="copyAllLogsBtn">전체 회의록 복사</button>
+        </div>
+      </div>
+
+      <div id="copyFeedback" class="copy-feedback"></div>
+      <div id="minutesList" class="minutes-list">
+        <div class="empty-logs">누적 회의록을 불러오는 중...</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxKehzr02C7DT90PbfRqMKyIHAi1rcwAstn-s7WLUx2hYTakgsMkxy8TYebRorNWC1o/exec';
+    const roles = ['부장', '기획', '상담', '보건', '지킴이'];
+    let currentLogs = [];
+    let currentProposalOpinions = { '부장': '', '기획': '', '상담': '', '보건': '', '지킴이': '' };
+    let currentExistingOpinions = { '부장': '', '기획': '', '상담': '', '보건': '', '지킴이': '' };
+
+    function autoResizeTextarea(el) {
+      el.style.height = '50px';
+      const nextHeight = Math.min(Math.max(el.scrollHeight, 50), 260);
+      el.style.height = nextHeight + 'px';
+      el.style.overflowY = el.scrollHeight > 260 ? 'auto' : 'hidden';
+    }
+
+    function initAutoResize() {
+      document.querySelectorAll('textarea.opinion-input').forEach(ta => {
+        autoResizeTextarea(ta);
+        ta.addEventListener('input', () => autoResizeTextarea(ta));
+      });
+      window.addEventListener('resize', () => {
+        document.querySelectorAll('textarea.opinion-input').forEach(ta => autoResizeTextarea(ta));
+      });
+    }
+
+    function renderRoleDetails(dutiesObj, dataObj, existingObj) {
+      currentProposalOpinions = { '부장': '', '기획': '', '상담': '', '보건': '', '지킴이': '' };
+      currentExistingOpinions = { '부장': '', '기획': '', '상담': '', '보건': '', '지킴이': '' };
+
+      roles.forEach(role => {
+        const dutyEl = document.getElementById(`duty-${role}`);
+        const dutyText = (dutiesObj && dutiesObj[role]) ? String(dutiesObj[role]).trim() : '등록된 업무 내용 없음';
+        if (!dutyText || dutyText === '등록된 업무 내용 없음') {
+          dutyEl.innerHTML = '<span class="empty-text">등록된 업무 내용 없음</span>';
+        } else {
+          dutyEl.textContent = dutyText;
+        }
+
+        const refEl = document.getElementById(`ref-${role}`);
+        const refText = (dataObj && dataObj[role]) ? String(dataObj[role]).trim() : '제안 의견 없음';
+        if (!refText || refText === '제안 의견 없음') {
+          refEl.innerHTML = '<span class="empty-text">제안 의견 없음</span>';
+          currentProposalOpinions[role] = '';
+        } else {
+          refEl.textContent = refText;
+          currentProposalOpinions[role] = refText;
+        }
+
+        const exEl = document.getElementById(`ex-${role}`);
+        const exText = (existingObj && existingObj[role]) ? String(existingObj[role]).trim() : '기입력 의견 없음';
+        if (!exText || exText === '기입력 의견 없음') {
+          exEl.innerHTML = '<span class="empty-text">기입력 의견 없음</span>';
+          currentExistingOpinions[role] = '';
+        } else {
+          exEl.textContent = exText;
+          currentExistingOpinions[role] = exText;
+        }
+      });
+    }
+
+    function showErrorBanner(msg) {
+      const banner = document.getElementById('alertBanner');
+      banner.textContent = msg;
+      banner.style.display = 'block';
+    }
+
+    function showCopyFeedback(msg, isError = false) {
+      const fb = document.getElementById('copyFeedback');
+      fb.style.color = isError ? '#b42318' : '#b45309';
+      fb.textContent = msg;
+      clearTimeout(showCopyFeedback._timer);
+      showCopyFeedback._timer = setTimeout(() => {
+        fb.textContent = '';
+      }, 3500);
+    }
+
+    async function copyTextToClipboard(text, successMessage) {
+      if (!text) {
+        showCopyFeedback('복사할 회의록 내용이 없습니다.', true);
+        return;
+      }
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const tempArea = document.createElement('textarea');
+          tempArea.value = text;
+          document.body.appendChild(tempArea);
+          tempArea.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempArea);
+        }
+        showCopyFeedback(successMessage);
+      } catch (err) {
+        showCopyFeedback('클립보드 복사에 실패했습니다: ' + err.message, true);
+      }
+    }
+
+    function renderMinutesList(logs) {
+      const listEl = document.getElementById('minutesList');
+      currentLogs = Array.isArray(logs) ? logs : [];
+
+      if (currentLogs.length === 0) {
+        listEl.innerHTML = '<div class="empty-logs">아직 구글 시트에 누적된 회의록이 없습니다.</div>';
+        return;
+      }
+
+      listEl.innerHTML = '';
+      currentLogs.forEach(log => {
+        const card = document.createElement('div');
+        card.className = 'log-card';
+
+        const header = document.createElement('div');
+        header.className = 'log-header';
+
+        const meta = document.createElement('div');
+        meta.className = 'log-meta';
+
+        const authorSpan = document.createElement('span');
+        authorSpan.className = 'log-author';
+        authorSpan.textContent = log.author || '미기재';
+
+        const timeSpan = document.createElement('span');
+        timeSpan.className = 'log-time';
+        timeSpan.textContent = log.timestamp || '';
+
+        meta.appendChild(authorSpan);
+        if (log.timestamp) meta.appendChild(timeSpan);
+
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'btn-copy-item';
+        copyBtn.textContent = '이 회의록 복사';
+        copyBtn.addEventListener('click', () => {
+          const textToCopy = `${log.summary}${log.timestamp ? `\n(작성일시: ${log.timestamp})` : ''}`;
+          copyTextToClipboard(textToCopy, `${log.author || '작성자'}님의 회의록이 복사되었습니다.`);
+        });
+
+        header.appendChild(meta);
+        header.appendChild(copyBtn);
+
+        const body = document.createElement('div');
+        body.className = 'log-body';
+        body.textContent = log.summary || '';
+
+        card.appendChild(header);
+        card.appendChild(body);
+        listEl.appendChild(card);
+      });
+    }
+
+    async function loadAccumulatedMinutes() {
+      const listEl = document.getElementById('minutesList');
+      try {
+        const sep = GAS_WEB_APP_URL.includes('?') ? '&' : '?';
+        const res = await fetch(`${GAS_WEB_APP_URL}${sep}mode=logs&_t=${Date.now()}`, {
+          method: 'GET',
+          redirect: 'follow'
+        });
+
+        if (!res.ok) {
+          throw new Error(`HTTP 상태 코드: ${res.status}`);
+        }
+
+        const rawText = await res.text();
+        const json = JSON.parse(rawText);
+
+        if (json.status === 'success') {
+          renderMinutesList(json.logs || []);
+        } else {
+          throw new Error(json.message || '누적 회의록을 불러오지 못했습니다.');
+        }
+      } catch (err) {
+        console.error('누적 회의록 로딩 오류:', err);
+        listEl.innerHTML = `<div class="empty-logs" style="color:#b42318;">누적 회의록을 불러오지 못했습니다: ${err.message}</div>`;
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      initAutoResize();
+
+      try {
+        const res = await fetch(`${GAS_WEB_APP_URL}?_t=${Date.now()}`, {
+          method: 'GET',
+          redirect: 'follow'
+        });
+
+        if (!res.ok) {
+          throw new Error(`HTTP 상태 코드: ${res.status}`);
+        }
+
+        const rawText = await res.text();
+        let json;
+        try {
+          json = JSON.parse(rawText);
+        } catch (parseErr) {
+          throw new Error('응답이 JSON 형식이 아닙니다. Apps Script 배포 권한("모든 사용자")을 확인해 주세요.');
+        }
+
+        if (json.status === 'success' && json.data) {
+          renderRoleDetails(json.duties || {}, json.data, json.existing || {});
+        } else {
+          throw new Error(json.message || '참고 시트 데이터를 불러오지 못했습니다.');
+        }
+      } catch (err) {
+        console.error('참고 시트 로딩 오류:', err);
+        showErrorBanner(`참고 시트 불러오기 오류: ${err.message}`);
+        roles.forEach(r => {
+          document.getElementById(`duty-${r}`).innerHTML = '<span class="empty-text">등록된 업무 내용 없음</span>';
+          document.getElementById(`ref-${r}`).innerHTML = '<span class="empty-text">제안 의견 없음</span>';
+          document.getElementById(`ex-${r}`).innerHTML = '<span class="empty-text">기입력 의견 없음</span>';
+        });
+      }
+
+      loadAccumulatedMinutes();
+    });
+
+    document.getElementById('syncRefBtn').addEventListener('click', async () => {
+      const btn = document.getElementById('syncRefBtn');
+      btn.disabled = true;
+      showCopyFeedback('참고 시트의 기입력 내용을 회의록 시트에 자동 추가하는 중...');
+
+      try {
+        const sep = GAS_WEB_APP_URL.includes('?') ? '&' : '?';
+        const res = await fetch(`${GAS_WEB_APP_URL}${sep}mode=syncRef&_t=${Date.now()}`, {
+          method: 'GET',
+          redirect: 'follow'
+        });
+        const json = await res.json();
+        if (json.status === 'success') {
+          showCopyFeedback(json.message || '참고 시트 기입력 내용이 회의록 시트에 추가되었습니다.');
+          renderMinutesList(json.logs || []);
+        } else {
+          throw new Error(json.message || '자동 추가에 실패했습니다.');
+        }
+      } catch (err) {
+        showCopyFeedback('자동 추가 오류: ' + err.message, true);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('refreshLogsBtn').addEventListener('click', () => {
+      document.getElementById('minutesList').innerHTML = '<div class="empty-logs">누적 회의록을 새로고침하는 중...</div>';
+      loadAccumulatedMinutes();
+    });
+
+    document.getElementById('copyAllLogsBtn').addEventListener('click', () => {
+      if (!currentLogs.length) {
+        showCopyFeedback('복사할 누적 회의록이 없습니다.', true);
+        return;
+      }
+      const allText = currentLogs
+        .map(log => `${log.summary}${log.timestamp ? `\n(작성일시: ${log.timestamp})` : ''}`)
+        .join('\n\n------------------------------\n\n');
+      copyTextToClipboard(allText, `총 ${currentLogs.length}건의 누적 회의록이 복사되었습니다.`);
+    });
+
+    document.getElementById('meetingForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      const statusMsg = document.getElementById('statusMsg');
+
+      btn.disabled = true;
+      statusMsg.style.color = '#c85a20';
+      statusMsg.textContent = '개조식 어투 변환 및 회의록 시트 저장 중...';
+
+      const payload = {
+        author: document.getElementById('author').value.trim(),
+        director: document.getElementById('director').value,
+        planning: document.getElementById('planning').value,
+        counseling: document.getElementById('counseling').value,
+        health: document.getElementById('health').value,
+        guard: document.getElementById('guard').value,
+        proposalOpinions: currentProposalOpinions,
+        existingOpinions: currentExistingOpinions
+      };
+
+      try {
+        await fetch(GAS_WEB_APP_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+
+        statusMsg.style.color = '#157a65';
+        statusMsg.textContent = '참고 시트 기입력 내용 및 입력 의견이 개조식으로 교정되어 구글 시트에 저장되었습니다.';
+        document.getElementById('meetingForm').reset();
+        document.querySelectorAll('textarea.opinion-input').forEach(ta => autoResizeTextarea(ta));
+
+        setTimeout(() => {
+          loadAccumulatedMinutes();
+        }, 1200);
+      } catch (err) {
+        statusMsg.style.color = '#b42318';
+        statusMsg.textContent = '저장 중 오류가 발생했습니다: ' + err.message;
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
